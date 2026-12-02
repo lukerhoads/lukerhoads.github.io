@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+import { SITE, withBase } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showProgress?: boolean;
+}
+
+const {
+  title = `${SITE.title} — ${SITE.tagline}`,
+  description = SITE.description,
+  showProgress = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const indexHref = withBase('/');
+const rssHref = withBase('/rss.xml');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href={rssHref} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-[#111111] antialiased">
+    {showProgress && <div id="reading-progress" class="reading-progress" aria-hidden="true" />}
+
+    <!-- Precision Dual-Layer Cursor -->
+    <div id="pc-cursor-dot" class="pc-cursor-dot" aria-hidden="true"></div>
+    <div id="pc-cursor-ring" class="pc-cursor-ring" aria-hidden="true">
+      <span id="pc-cursor-label" class="pc-cursor-label"></span>
+    </div>
+
+    <!-- Click-to-Zoom Lightbox -->
+    <div id="pc-lightbox" class="pc-lightbox" aria-hidden="true" role="dialog" aria-label="Zoomed figure">
+      <div id="pc-lightbox-inner" class="pc-lightbox-inner"></div>
+    </div>
+
+    <div class="mx-auto max-w-[680px] px-6 sm:px-8">
+      <header class="pt-10 pb-8 flex items-center justify-between border-b border-[#ececec]">
+        <a
+          href={indexHref}
+          data-cursor="link"
+          data-magnetic
+          class="text-[15px] font-semibold tracking-[-0.02em] text-[#111111] link-sweep"
+        >
+          {SITE.title}
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-5 text-[13px] font-mono-tabular text-[#525252]">
+          <a
+            href={indexHref}
+            data-cursor="link"
+            class={`link-sweep transition-colors ${
+              currentPath === indexHref ? 'text-[#111111] font-medium' : 'hover:text-[#111111]'
+            }`}
+          >
+            Index
+          </a>
+          <a
+            href={rssHref}
+            data-cursor="link"
+            class="link-sweep hover:text-[#111111] transition-colors"
+          >
+            RSS
+          </a>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="external"
+            class="link-sweep hover:text-[#111111] transition-colors"
+          >
+            GitHub
+          </a>
+        </nav>
+      </header>
+
+      <main class="py-10 sm:py-12">
+        <slot />
+      </main>
+
+      <footer class="py-10 mt-8 border-t border-[#ececec] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] font-mono-tabular text-[#8a8a8a]">
+        <span>© {new Date().getFullYear()} {SITE.author}</span>
+        <div class="flex items-center gap-4">
+          <a href={indexHref} data-cursor="link" class="link-sweep text-[#525252]">
+            Posts
+          </a>
+          <a href={rssHref} data-cursor="link" class="link-sweep text-[#525252]">
+            RSS
+          </a>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="external"
+            class="link-sweep text-[#525252]"
+          >
+            github.com/lukerhoads
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      import { initPortfolioInteractions } from '../scripts/interactions';
+      initPortfolioInteractions();
+    </script>
+  </body>
+</html>

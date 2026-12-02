@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../data/site';
+---
+
+<BaseLayout title={`404 — ${SITE.title}`}>
+  <div class="py-16">
+    <div class="font-mono-tabular text-[12px] text-[#8a8a8a] mb-2">ERROR 404</div>
+    <h1 class="text-[24px] font-semibold tracking-[-0.025em] text-[#111111] mb-3">
+      Page not found
+    </h1>
+    <p class="text-[15px] text-[#525252] mb-6">
+      The engineering note or URL you requested does not exist.
+    </p>
+    <a
+      href={withBase('/')}
+      data-cursor="link"
+      data-magnetic
+      class="font-mono-tabular text-[13px] link-sweep text-[#111111]"
+    >
+      ← Return to Index
+    </a>
+  </div>
+</BaseLayout>

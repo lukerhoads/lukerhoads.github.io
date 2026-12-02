@@ -1,0 +1,131 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('posts', ({ data }) => {
+    return import.meta.env.PROD ? !data.draft : true;
+  });
+
+  const sorted = allPosts.sort((a, b) => {
+    if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+    return b.data.date.getTime() - a.data.date.getTime();
+  });
+
+  return sorted.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prevPost: idx > 0 ? sorted[idx - 1] : null,
+      nextPost: idx < sorted.length - 1 ? sorted[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'posts'>;
+  prevPost: CollectionEntry<'posts'> | null;
+  nextPost: CollectionEntry<'posts'> | null;
+}
+
+const { entry, prevPost, nextPost } = Astro.props;
+const { Content } = await render(entry);
+
+const words = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(words / 220));
+const formattedDate = entry.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title={`${entry.data.title} — ${SITE.title}`}
+  description={entry.data.summary}
+  showProgress={true}
+>
+  <article>
+    <div class="mb-7">
+      <a
+        href={withBase('/')}
+        data-back-index
+        data-cursor="link"
+        data-magnetic
+        class="inline-flex items-center gap-1.5 font-mono-tabular text-[12px] text-[#737373] hover:text-[#111111] link-sweep"
+      >
+        ← All Posts
+      </a>
+    </div>
+
+    <header class="pb-7 mb-8 border-b border-[#e5e5e5]">
+      <div class="flex flex-wrap items-center gap-2.5 font-mono-tabular text-[12px] text-[#737373] mb-3.5">
+        <time datetime={formattedDate}>{formattedDate}</time>
+        <span aria-hidden="true">·</span>
+        <span class="px-1.5 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-[#fafafa] text-[10.5px] uppercase tracking-[0.06em] text-[#404040]">
+          {entry.data.category}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes} min read</span>
+      </div>
+
+      <h1 class="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-[#111111] leading-[1.2] mb-3">
+        {entry.data.title}
+      </h1>
+
+      <p class="text-[16px] leading-[1.6] text-[#525252]">
+        {entry.data.summary}
+      </p>
+
+      {entry.data.tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {entry.data.tags.map((tag) => (
+            <span class="font-mono-tabular text-[11px] px-2 py-0.5 rounded-[3px] bg-[#f4f4f5] text-[#525252]">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose-editorial">
+      <Content />
+    </div>
+
+    <nav
+      aria-label="Post navigation"
+      class="mt-14 pt-7 border-t border-[#e5e5e5] grid grid-cols-1 sm:grid-cols-2 gap-6"
+    >
+      <div>
+        {prevPost && (
+          <a
+            href={withBase(`/posts/${prevPost.id}/`)}
+            data-cursor="read"
+            class="group block p-3.5 -m-3.5 rounded-[6px] hover:bg-[#fafafa] transition-colors"
+          >
+            <span class="block font-mono-tabular text-[11px] uppercase tracking-[0.06em] text-[#8a8a8a] mb-1">
+              ← Newer
+            </span>
+            <span class="text-[14px] font-medium text-[#111111] group-hover:underline underline-offset-4">
+              {prevPost.data.title}
+            </span>
+          </a>
+        )}
+      </div>
+
+      <div class="sm:text-right">
+        {nextPost && (
+          <a
+            href={withBase(`/posts/${nextPost.id}/`)}
+            data-cursor="read"
+            class="group block p-3.5 -m-3.5 rounded-[6px] hover:bg-[#fafafa] transition-colors"
+          >
+            <span class="block font-mono-tabular text-[11px] uppercase tracking-[0.06em] text-[#8a8a8a] mb-1">
+              Older →
+            </span>
+            <span class="text-[14px] font-medium text-[#111111] group-hover:underline underline-offset-4">
+              {nextPost.data.title}
+            </span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

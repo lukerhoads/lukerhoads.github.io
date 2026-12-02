@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../data/site';
+
+interface PostItem {
+  entry: CollectionEntry<'posts'>;
+  readingMinutes: number;
+}
+
+interface Props {
+  posts: PostItem[];
+}
+
+const { posts } = Astro.props;
+
+const counts = {
+  all: posts.length,
+  MechE: posts.filter((p) => p.entry.data.category === 'MechE').length,
+  AI: posts.filter((p) => p.entry.data.category === 'AI').length,
+  Template: posts.filter((p) => p.entry.data.category === 'Template').length,
+};
+
+function formatDate(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<section aria-label="Engineering Notes & Blog Posts" class="mt-12" data-testid="post-list-section">
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e5e5e5]">
+    <h2 class="font-mono-tabular text-[11px] tracking-[0.08em] uppercase text-[#737373]">
+      Writing &amp; Engineering Log
+    </h2>
+
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter posts by category">
+      {(
+        [
+          ['all', 'All', counts.all],
+          ['MechE', 'MechE', counts.MechE],
+          ['AI', 'AI', counts.AI],
+          ['Template', 'Template', counts.Template],
+        ] as const
+      ).map(([key, label, count], idx) => (
+        <button
+          type="button"
+          data-filter-btn={key}
+          data-cursor="link"
+          data-magnetic
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`px-2.5 py-1 rounded-[4px] border text-[12px] font-mono-tabular transition-colors ${
+            idx === 0
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#111111] hover:text-[#111111]'
+          }`}
+        >
+          {label} <span class="opacity-65">{count}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="post-list divide-y divide-[#efefef]">
+    {posts.map(({ entry, readingMinutes }) => (
+      <article
+        data-post-row
+        data-category={entry.data.category}
+        class="post-row group"
+      >
+        <a
+          href={withBase(`/posts/${entry.id}/`)}
+          data-cursor="read"
+          class="block py-5 -mx-3 px-3 rounded-[6px] hover:bg-[#fafafa] transition-colors"
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2.5 font-mono-tabular text-[12px] text-[#737373]">
+              <time datetime={formatDate(entry.data.date)}>{formatDate(entry.data.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span class="px-1.5 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-white text-[10.5px] uppercase tracking-[0.06em] text-[#404040]">
+                {entry.data.category}
+              </span>
+              {entry.data.pinned && (
+                <span class="text-[10.5px] uppercase tracking-[0.06em] text-[#111111]">
+                  [Template]
+                </span>
+              )}
+            </div>
+
+            <div class="flex items-center gap-2 font-mono-tabular text-[12px] text-[#8a8a8a]">
+              <span>{readingMinutes} min</span>
+              <span class="post-arrow text-[#a3a3a3]" aria-hidden="true">→</span>
+            </div>
+          </div>
+
+          <h3 class="text-[17px] font-medium tracking-[-0.02em] text-[#111111] leading-snug mb-1.5">
+            {entry.data.title}
+          </h3>
+
+          <p class="text-[14px] leading-[1.6] text-[#525252] line-clamp-2">
+            {entry.data.summary}
+          </p>
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <p id="post-empty-state" class="hidden py-10 text-center font-mono-tabular text-[13px] text-[#8a8a8a]">
+    No posts in this category yet.
+  </p>
+</section>
