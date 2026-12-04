@@ -4,9 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../../data/site';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('posts', ({ data }) => {
-    return import.meta.env.PROD ? !data.draft : true;
-  });
+  const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 
   const sorted = allPosts.sort((a, b) => {
     if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;

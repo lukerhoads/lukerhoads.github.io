@@ -4,7 +4,7 @@ date: 2025-01-01
 category: "Template"
 tags: ["template", "markdown", "katex"]
 summary: "A complete reference template showing how to write MechE and AI engineering posts with frontmatter, math equations, code blocks, spec tables, and inline figures."
-draft: false
+draft: true
 pinned: false
 ---
 

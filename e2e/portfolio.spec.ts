@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Portfolio & Blog E2E', () => {
-  test('homepage has white background, intro card, unified blog list, filters, and cursor choreography', async ({
+  test('homepage has white background, intro card, 4 MechE posts, no template/AI placeholders, and cursor choreography', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -31,7 +31,7 @@ test.describe('Portfolio & Blog E2E', () => {
     expect(listBox).not.toBeNull();
     expect(introBox!.y + introBox!.height).toBeLessThanOrEqual(listBox!.y + 1);
 
-    // Precision cursor morphs when hovering links and post rows
+    // Precision cursor morphs when hovering post rows
     const dot = page.locator('#pc-cursor-dot');
     const ring = page.locator('#pc-cursor-ring');
     const firstPostLink = page.locator('[data-post-row] a').first();
@@ -46,22 +46,10 @@ test.describe('Portfolio & Blog E2E', () => {
     await copyEmailBtn.click();
     await expect(copyEmailBtn).toContainText('Copied');
 
-    // Category filter buttons
-    const allRows = page.locator('[data-post-row]');
-    await expect(allRows).toHaveCount(7);
-
-    await page.locator('[data-filter-btn="MechE"]').click();
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(4);
-
-    await page.locator('[data-filter-btn="AI"]').click();
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(2);
-
-    await page.locator('[data-filter-btn="all"]').click();
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(7);
-
-    // Keyboard shortcut '2' switches to MechE filter
-    await page.keyboard.press('2');
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(4);
+    // Only the 4 real MechE posts are visible; no Template or placeholder AI posts
+    await expect(page.locator('[data-post-row]')).toHaveCount(4);
+    await expect(page.locator('[data-post-row]', { hasText: 'Post Authoring Guide' })).toHaveCount(0);
+    await expect(page.locator('[data-filter-btn="Template"]')).toHaveCount(0);
 
     // Migrated portrait image loads cleanly
     const portraitLoaded = await page
@@ -72,48 +60,31 @@ test.describe('Portfolio & Blog E2E', () => {
     expect(errors).toEqual([]);
   });
 
-  test('migrated MechE post renders real images and role metadata', async ({ page }) => {
-    await page.goto('/posts/fsae-drivetrain/');
-    await expect(page.locator('article h1')).toContainText('FSAE Drivetrain');
-    await expect(page.locator('article')).toContainText('Drivetrain Lead');
-    const coverLoaded = await page
-      .locator('.prose-editorial figure img')
-      .first()
-      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
-    expect(coverLoaded).toBe(true);
-  });
-
-  test('article page renders KaTeX, Shiki code copy, lightbox zoom, and RSS feed', async ({ page }) => {
+  test('post page renders real images, role metadata, lightbox zoom, and RSS feed', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.goto('/');
-    await page.locator('[data-post-row] a', { hasText: 'Post Authoring Guide' }).click();
+    await page.goto('/posts/fsae-drivetrain/');
+    await expect(page.locator('article h1')).toContainText('FSAE Drivetrain');
+    await expect(page.locator('article')).toContainText('Drivetrain Lead');
 
-    await expect(page.locator('article h1')).toContainText('Post Authoring Guide');
-
-    // KaTeX equations rendered
-    await expect(page.locator('.katex').first()).toBeVisible();
-
-    // Code frame copy button works
-    const copyBtn = page.locator('.code-frame button').first();
-    await expect(copyBtn).toHaveText('Copy');
-    await copyBtn.click();
-    await expect(copyBtn).toHaveText('Copied');
+    const firstImg = page.locator('.prose-editorial figure img').first();
+    const coverLoaded = await firstImg.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    expect(coverLoaded).toBe(true);
 
     // Figure click-to-zoom lightbox + Esc close
-    const fig = page.locator('.prose-editorial figure').first();
-    await fig.click();
+    await page.locator('.prose-editorial figure').first().click();
     await expect(page.locator('#pc-lightbox')).toHaveClass(/is-open/);
     await page.keyboard.press('Escape');
     await expect(page.locator('#pc-lightbox')).not.toHaveClass(/is-open/);
 
-    // RSS feed returns valid XML with post entries
+    // RSS feed returns valid XML with migrated posts and excludes template draft
     const rssResp = await page.request.get('/rss.xml');
     expect(rssResp.status()).toBe(200);
     const rssText = await rssResp.text();
     expect(rssText).toContain('<rss');
-    expect(rssText).toContain('Invariant B-Rep Diffing for Grading AI CAD Agents');
+    expect(rssText).toContain('FSAE Drivetrain');
+    expect(rssText).not.toContain('Post Authoring Guide');
 
     expect(errors).toEqual([]);
   });

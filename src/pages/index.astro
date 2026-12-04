@@ -5,9 +5,7 @@ import IntroCard from '../components/IntroCard.astro';
 import PostList from '../components/PostList.astro';
 import { SITE } from '../data/site';
 
-const rawPosts = await getCollection('posts', ({ data }) => {
-  return import.meta.env.PROD ? !data.draft : true;
-});
+const rawPosts = await getCollection('posts', ({ data }) => !data.draft);
 
 const sorted = rawPosts.sort((a, b) => {
   if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;

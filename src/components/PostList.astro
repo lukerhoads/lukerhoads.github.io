@@ -13,12 +13,15 @@ interface Props {
 
 const { posts } = Astro.props;
 
-const counts = {
-  all: posts.length,
-  MechE: posts.filter((p) => p.entry.data.category === 'MechE').length,
-  AI: posts.filter((p) => p.entry.data.category === 'AI').length,
-  Template: posts.filter((p) => p.entry.data.category === 'Template').length,
-};
+const activeCategories = (['MechE', 'AI'] as const)
+  .map((cat) => ({
+    key: cat,
+    label: cat,
+    count: posts.filter((p) => p.entry.data.category === cat).length,
+  }))
+  .filter((c) => c.count > 0);
+
+const showFilters = activeCategories.length > 1;
 
 function formatDate(d: Date): string {
   return d.toISOString().slice(0, 10);
@@ -31,31 +34,36 @@ function formatDate(d: Date): string {
       Writing &amp; Engineering Log
     </h2>
 
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter posts by category">
-      {(
-        [
-          ['all', 'All', counts.all],
-          ['MechE', 'MechE', counts.MechE],
-          ['AI', 'AI', counts.AI],
-          ['Template', 'Template', counts.Template],
-        ] as const
-      ).map(([key, label, count], idx) => (
+    {showFilters ? (
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter posts by category">
         <button
           type="button"
-          data-filter-btn={key}
+          data-filter-btn="all"
           data-cursor="link"
           data-magnetic
-          aria-pressed={idx === 0 ? 'true' : 'false'}
-          class={`px-2.5 py-1 rounded-[4px] border text-[12px] font-mono-tabular transition-colors ${
-            idx === 0
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#111111] hover:text-[#111111]'
-          }`}
+          aria-pressed="true"
+          class="px-2.5 py-1 rounded-[4px] border text-[12px] font-mono-tabular transition-colors bg-[#111111] text-white border-[#111111]"
         >
-          {label} <span class="opacity-65">{count}</span>
+          All <span class="opacity-65">{posts.length}</span>
         </button>
-      ))}
-    </div>
+        {activeCategories.map((cat) => (
+          <button
+            type="button"
+            data-filter-btn={cat.key}
+            data-cursor="link"
+            data-magnetic
+            aria-pressed="false"
+            class="px-2.5 py-1 rounded-[4px] border text-[12px] font-mono-tabular transition-colors bg-white text-[#525252] border-[#e5e5e5] hover:border-[#111111] hover:text-[#111111]"
+          >
+            {cat.label} <span class="opacity-65">{cat.count}</span>
+          </button>
+        ))}
+      </div>
+    ) : (
+      <span class="font-mono-tabular text-[11px] text-[#8a8a8a]">
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+      </span>
+    )}
   </div>
 
   <div class="post-list divide-y divide-[#efefef]">
@@ -77,11 +85,6 @@ function formatDate(d: Date): string {
               <span class="px-1.5 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-white text-[10.5px] uppercase tracking-[0.06em] text-[#404040]">
                 {entry.data.category}
               </span>
-              {entry.data.pinned && (
-                <span class="text-[10.5px] uppercase tracking-[0.06em] text-[#111111]">
-                  [Template]
-                </span>
-              )}
             </div>
 
             <div class="flex items-center gap-2 font-mono-tabular text-[12px] text-[#8a8a8a]">
