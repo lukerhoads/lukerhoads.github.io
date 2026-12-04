@@ -66,44 +66,50 @@ function formatDate(d: Date): string {
     )}
   </div>
 
-  <div class="post-list divide-y divide-[#efefef]">
-    {posts.map(({ entry, readingMinutes }) => (
-      <article
-        data-post-row
-        data-category={entry.data.category}
-        class="post-row group"
-      >
-        <a
-          href={withBase(`/posts/${entry.id}/`)}
-          data-cursor="read"
-          class="block py-5 -mx-3 px-3 rounded-[6px] hover:bg-[#fafafa] transition-colors"
+  {posts.length > 0 ? (
+    <div class="post-list divide-y divide-[#efefef]">
+      {posts.map(({ entry, readingMinutes }) => (
+        <article
+          data-post-row
+          data-category={entry.data.category}
+          class="post-row group"
         >
-          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2.5 font-mono-tabular text-[12px] text-[#737373]">
-              <time datetime={formatDate(entry.data.date)}>{formatDate(entry.data.date)}</time>
-              <span aria-hidden="true">·</span>
-              <span class="px-1.5 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-white text-[10.5px] uppercase tracking-[0.06em] text-[#404040]">
-                {entry.data.category}
-              </span>
+          <a
+            href={withBase(`/posts/${entry.id}/`)}
+            data-cursor="read"
+            class="block py-5 -mx-3 px-3 rounded-[6px] hover:bg-[#fafafa] transition-colors"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2.5 font-mono-tabular text-[12px] text-[#737373]">
+                <time datetime={formatDate(entry.data.date)}>{formatDate(entry.data.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span class="px-1.5 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-white text-[10.5px] uppercase tracking-[0.06em] text-[#404040]">
+                  {entry.data.category}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 font-mono-tabular text-[12px] text-[#8a8a8a]">
+                <span>{readingMinutes} min</span>
+                <span class="post-arrow text-[#a3a3a3]" aria-hidden="true">→</span>
+              </div>
             </div>
 
-            <div class="flex items-center gap-2 font-mono-tabular text-[12px] text-[#8a8a8a]">
-              <span>{readingMinutes} min</span>
-              <span class="post-arrow text-[#a3a3a3]" aria-hidden="true">→</span>
-            </div>
-          </div>
+            <h3 class="text-[17px] font-medium tracking-[-0.02em] text-[#111111] leading-snug mb-1.5">
+              {entry.data.title}
+            </h3>
 
-          <h3 class="text-[17px] font-medium tracking-[-0.02em] text-[#111111] leading-snug mb-1.5">
-            {entry.data.title}
-          </h3>
-
-          <p class="text-[14px] leading-[1.6] text-[#525252] line-clamp-2">
-            {entry.data.summary}
-          </p>
-        </a>
-      </article>
-    ))}
-  </div>
+            <p class="text-[14px] leading-[1.6] text-[#525252] line-clamp-2">
+              {entry.data.summary}
+            </p>
+          </a>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <p data-testid="empty-posts-notice" class="py-10 font-mono-tabular text-[13px] text-[#8a8a8a]">
+      Notes &amp; engineering write-ups coming soon.
+    </p>
+  )}
 
   <p id="post-empty-state" class="hidden py-10 text-center font-mono-tabular text-[13px] text-[#8a8a8a]">
     No posts in this category yet.

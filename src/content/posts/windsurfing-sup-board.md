@@ -6,7 +6,7 @@ role: "Personal project"
 dates: "Late May – early June 2025"
 tags: ["hot-wire-cutter", "3k-carbon", "marine-epoxy", "resin-infusion"]
 summary: "EPS board with a mast box, two layers of 3K carbon and marine epoxy, shaped late May through early June 2025. The infused fin was replaced with a molded plastic fin."
-draft: false
+draft: true
 pinned: false
 ---
 

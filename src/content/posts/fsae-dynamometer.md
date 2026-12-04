@@ -7,7 +7,7 @@ organization: "Brown Formula Racing"
 dates: "June 2025 – present"
 tags: ["arduino", "solidworks", "fsae", "dyno"]
 summary: "An in-house budget engine dynamometer for steady-state tuning and digital-twin engine calibration, iterating from water brake to eddy current."
-draft: false
+draft: true
 pinned: false
 ---
 

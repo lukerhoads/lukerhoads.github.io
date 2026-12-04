@@ -7,7 +7,7 @@ organization: "Brown Formula Racing"
 dates: "June 2025 – May 2026"
 tags: ["ansys-mechanical", "ricardo-wave", "fsae", "intake"]
 summary: "Intake for a naturally aspirated Formula SAE car, with a ribbed nylon plenum and fixed runners aimed at smooth torque from 9,000 to 13,000 rpm."
-draft: false
+draft: true
 pinned: false
 ---
 

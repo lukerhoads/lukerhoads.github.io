@@ -7,7 +7,7 @@ organization: "Brown Formula Racing"
 dates: "October 2024 – May 2025"
 tags: ["solidworks", "ansys-mechanical", "fusion-360-cam", "cnc-milling", "matlab"]
 summary: "Torque path from the engine sprocket to the rear wheels: a Drexler limited-slip differential, a two-piece mount, and an eccentric chain tensioner, sized from point-mass runs of the 2025 tracks."
-draft: false
+draft: true
 pinned: false
 ---
 
