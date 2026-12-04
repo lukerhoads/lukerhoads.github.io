@@ -8,21 +8,34 @@ export const SITE = {
   title: 'Luke Rhoads',
   tagline: 'Mechanical Engineering & AI Systems',
   description:
-    'Engineering notebook and portfolio of Luke Rhoads — mechanical engineering, computational geometry, 1D/CFD simulation, and AI systems for CAD.',
+    'Engineering portfolio of Luke Rhoads, Brown University Sc.B. Mechanical Engineering student. Experience at SpaceX, Brown Formula Racing, Chicago Cutting Die, and the PROBE Lab.',
   author: 'Luke Rhoads',
-  eyebrow: 'MECHE · AI ENGINEERING · NOTEBOOK',
+  eyebrow: 'BROWN UNIVERSITY · SC.B. MECHANICAL ENGINEERING · DEC 2027',
   headline: 'Luke Rhoads',
-  // Edit these paragraphs directly to update your homepage introduction card.
+  location: 'Providence, RI',
+  portrait: '/images/portrait.jpg',
   introParagraphs: [
-    'I am a mechanical engineer exploring the intersection of physical simulation, computational geometry, and AI systems.',
-    'Everything I build lives here as a chronological engineering log — from 1D compressible gas dynamics and B-rep CAD tooling to autonomous design agents and visual critics.',
+    "Hey! I'm a Junior studying MechE at Brown. In my free time, I spend time in the Brown Design Workshop as the Brown Formula Racing Engine Lead, alongside exploring AI engineering and computational geometry. Along the way, I've been glad to have worked as the following:",
   ],
-  email: 'luke@example.com',
+  experience: [
+    'Mechanical Engineering Intern at SpaceX',
+    'Mechanical Engineering Intern at Chicago Cutting Die',
+    'Research Assistant at PROBE Lab',
+  ],
+  skills: [
+    'SolidWorks',
+    'MasterCAM',
+    'MATLAB',
+    'ANSYS Mechanical',
+    'Realis WAVE',
+    'Siemens NX',
+    'Teamcenter',
+  ],
+  email: 'luke_rhoads@brown.edu',
   githubUrl: 'https://github.com/lukerhoads',
   links: [
     { label: 'GitHub', href: 'https://github.com/lukerhoads', external: true },
     { label: 'LinkedIn', href: 'https://linkedin.com', external: true },
-    { label: 'X / Twitter', href: 'https://x.com', external: true },
   ] satisfies SiteLink[],
 };
 

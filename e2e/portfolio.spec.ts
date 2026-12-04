@@ -35,9 +35,8 @@ test.describe('Portfolio & Blog E2E', () => {
     const dot = page.locator('#pc-cursor-dot');
     const ring = page.locator('#pc-cursor-ring');
     const firstPostLink = page.locator('[data-post-row] a').first();
-    const fpBox = await firstPostLink.boundingBox();
-    expect(fpBox).not.toBeNull();
-    await page.mouse.move(fpBox!.x + fpBox!.width / 2, fpBox!.y + fpBox!.height / 2);
+    await firstPostLink.scrollIntoViewIfNeeded();
+    await firstPostLink.hover();
     await expect(dot).toBeAttached();
     await expect(ring).toHaveClass(/is-pill/);
     await expect(page.locator('#pc-cursor-label')).toHaveText('READ ↗');
@@ -49,22 +48,39 @@ test.describe('Portfolio & Blog E2E', () => {
 
     // Category filter buttons
     const allRows = page.locator('[data-post-row]');
-    await expect(allRows).toHaveCount(5);
+    await expect(allRows).toHaveCount(7);
 
     await page.locator('[data-filter-btn="MechE"]').click();
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(2);
+    await expect(page.locator('[data-post-row]:visible')).toHaveCount(4);
 
     await page.locator('[data-filter-btn="AI"]').click();
     await expect(page.locator('[data-post-row]:visible')).toHaveCount(2);
 
     await page.locator('[data-filter-btn="all"]').click();
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(5);
+    await expect(page.locator('[data-post-row]:visible')).toHaveCount(7);
 
     // Keyboard shortcut '2' switches to MechE filter
     await page.keyboard.press('2');
-    await expect(page.locator('[data-post-row]:visible')).toHaveCount(2);
+    await expect(page.locator('[data-post-row]:visible')).toHaveCount(4);
+
+    // Migrated portrait image loads cleanly
+    const portraitLoaded = await page
+      .locator('[data-testid="intro-card"] img')
+      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    expect(portraitLoaded).toBe(true);
 
     expect(errors).toEqual([]);
+  });
+
+  test('migrated MechE post renders real images and role metadata', async ({ page }) => {
+    await page.goto('/posts/fsae-drivetrain/');
+    await expect(page.locator('article h1')).toContainText('FSAE Drivetrain');
+    await expect(page.locator('article')).toContainText('Drivetrain Lead');
+    const coverLoaded = await page
+      .locator('.prose-editorial figure img')
+      .first()
+      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    expect(coverLoaded).toBe(true);
   });
 
   test('article page renders KaTeX, Shiki code copy, lightbox zoom, and RSS feed', async ({ page }) => {

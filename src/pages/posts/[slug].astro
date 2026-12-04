@@ -74,6 +74,14 @@ const formattedDate = entry.data.date.toISOString().slice(0, 10);
         {entry.data.summary}
       </p>
 
+      {(entry.data.role || entry.data.organization || entry.data.dates) && (
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tabular text-[12px] text-[#525252]">
+          {entry.data.role && <span>Role: {entry.data.role}</span>}
+          {entry.data.organization && <span>Org: {entry.data.organization}</span>}
+          {entry.data.dates && <span>Timeline: {entry.data.dates}</span>}
+        </div>
+      )}
+
       {entry.data.tags.length > 0 && (
         <div class="mt-4 flex flex-wrap gap-1.5">
           {entry.data.tags.map((tag) => (

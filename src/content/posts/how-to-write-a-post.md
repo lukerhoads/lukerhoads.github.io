@@ -1,11 +1,11 @@
 ---
 title: "Post Authoring Guide & Markdown Template"
-date: 2026-12-02
+date: 2025-01-01
 category: "Template"
 tags: ["template", "markdown", "katex"]
 summary: "A complete reference template showing how to write MechE and AI engineering posts with frontmatter, math equations, code blocks, spec tables, and inline figures."
 draft: false
-pinned: true
+pinned: false
 ---
 
 This post serves as a live reference and copy-paste template for writing new entries. Every post lives as a plain Markdown file under `src/content/posts/` — whether it documents a mechanical hardware build, a simulation solver, or an AI systems experiment.
