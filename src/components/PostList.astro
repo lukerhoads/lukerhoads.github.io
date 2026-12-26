@@ -13,7 +13,7 @@ interface Props {
 
 const { posts } = Astro.props;
 
-const activeCategories = (['MechE', 'AI'] as const)
+const activeCategories = Array.from(new Set(posts.map(p => p.entry.data.category)))
   .map((cat) => ({
     key: cat,
     label: cat,
@@ -28,10 +28,10 @@ function formatDate(d: Date): string {
 }
 ---
 
-<section aria-label="Engineering Notes & Blog Posts" class="mt-12" data-testid="post-list-section">
+<section aria-label="Blog posts" class="mt-12" data-testid="post-list-section">
   <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e5e5e5]">
     <h2 class="font-mono-tabular text-[11px] tracking-[0.08em] uppercase text-[#737373]">
-      Writing &amp; Engineering Log
+      All posts
     </h2>
 
     {showFilters ? (
@@ -107,7 +107,7 @@ function formatDate(d: Date): string {
     </div>
   ) : (
     <p data-testid="empty-posts-notice" class="py-10 font-mono-tabular text-[13px] text-[#8a8a8a]">
-      Notes &amp; engineering write-ups coming soon.
+      No posts yet.
     </p>
   )}
 

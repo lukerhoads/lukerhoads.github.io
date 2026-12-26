@@ -10,7 +10,7 @@
   --ink-muted: #8a8a8a;
   --border: #e5e5e5;
   --border-strong: #c8c8c8;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-sans: 'Untitled Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -116,133 +116,6 @@ body {
   transform: scaleX(0);
   z-index: 60;
   pointer-events: none;
-}
-
-/* --- Precision Dual-Layer Cursor (fine pointers only) --- */
-html.has-custom-cursor,
-html.has-custom-cursor body,
-html.has-custom-cursor a,
-html.has-custom-cursor button,
-html.has-custom-cursor [data-cursor] {
-  cursor: none !important;
-}
-
-html.has-custom-cursor input,
-html.has-custom-cursor textarea,
-html.has-custom-cursor p,
-html.has-custom-cursor li,
-html.has-custom-cursor td,
-html.has-custom-cursor th,
-html.has-custom-cursor code,
-html.has-custom-cursor pre {
-  cursor: text;
-}
-
-.pc-cursor-dot,
-.pc-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  will-change: transform, width, height, opacity;
-}
-
-.pc-cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  margin-top: -2.5px;
-  border-radius: 9999px;
-  background: #111111;
-  transition: opacity 0.18s ease, transform 0.08s ease-out, background-color 0.18s ease;
-}
-
-.pc-cursor-ring {
-  width: 24px;
-  height: 24px;
-  margin-left: -12px;
-  margin-top: -12px;
-  border-radius: 9999px;
-  border: 1px solid rgba(17, 17, 17, 0.38);
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    border-radius 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.18s ease;
-}
-
-.pc-cursor-label {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: #ffffff;
-  opacity: 0;
-  white-space: nowrap;
-  transform: scale(0.85);
-  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pc-cursor-ring.is-visible,
-.pc-cursor-dot.is-visible {
-  opacity: 1;
-}
-
-.pc-cursor-ring.is-hidden,
-.pc-cursor-dot.is-hidden {
-  opacity: 0 !important;
-}
-
-.pc-cursor-ring.is-link {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border-color: rgba(17, 17, 17, 0.85);
-  background: rgba(17, 17, 17, 0.04);
-}
-
-.pc-cursor-ring.is-pill {
-  width: 62px;
-  height: 24px;
-  margin-left: -31px;
-  margin-top: -12px;
-  border-radius: 9999px;
-  border-color: #111111;
-  background: #111111;
-}
-
-.pc-cursor-ring.is-pill .pc-cursor-label {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.pc-cursor-dot.is-pill {
-  opacity: 0 !important;
-}
-
-.pc-cursor-ring.is-pressed {
-  transform: scale(0.9);
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .pc-cursor-dot,
-  .pc-cursor-ring {
-    display: none !important;
-  }
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: auto !important;
-  }
 }
 
 /* --- Editorial Article Typography (.prose-editorial) --- */
@@ -483,4 +356,32 @@ html.has-custom-cursor pre {
   .post-arrow {
     transition: none !important;
   }
+}
+
+body { color: #20332e; background: #fdfcf9; }
+nav a { color: #626c67; }
+nav a[aria-current], a:hover { color: #205d49; text-decoration: underline; text-underline-offset: 5px; }
+.intro { padding: clamp(24px,5vw,42px); background: #edf1ea; border-radius: 20px; }
+.display-title, .stories h2 { font-family: 'Meursault', 'Newsreader', Georgia, serif; font-weight: 500; line-height: 1.05; }
+.display-title { font-size: clamp(40px, 10vw, 88px); font-weight: 400; letter-spacing: -.02em; line-height: .95; }
+.intro p { font-size: 15px; font-weight: 300; max-width: 65ch; line-height: 1.7; margin: 18px 0 24px; color: #40524a; }
+.intro a { color: #215642; font-weight: 500; }
+.stories { max-width: 800px; margin: 72px auto 0; color: #191e1b; }
+.stories h2 { text-align: center; font-size: clamp(32px, 6vw, 48px); }
+.stories article { margin-top: clamp(46px, 8vw, 76px); }
+.stories .number, .stories h3 { font-family: 'Meursault', 'Newsreader', Georgia, serif; letter-spacing: normal; }
+.stories .number { font-weight: 300; display: block; font-size: 32px; line-height: 1.1; margin-bottom: 12px; }
+.stories h3, .stories h4 { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+.stories h3 { font-size: 20px; font-weight: 400; }
+.stories h4 { font-size: 15px; font-weight: 400; }
+.stories .rule { flex: 1; height: 1px; background: #dedfd9; }
+.stories .dates { white-space: nowrap; font: 400 15px/1.3 var(--font-sans); letter-spacing: 0; }
+.stories ul { margin-top: 24px; }
+.stories li + li { margin-top: 14px; }
+.stories p { color: #505957; font-size: 15px; font-weight: 300; line-height: 1.4; }
+.stories .role { margin: 10px 0 4px; font-weight: 500; color: inherit; }
+@media (max-width: 460px) {
+  .stories h3 { flex-wrap: wrap; gap: 4px; }
+  .stories h3 .rule { display: none; }
+  .stories h3 .dates { width: 100%; color: #505957; }
 }

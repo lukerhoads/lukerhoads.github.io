@@ -6,7 +6,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    category: z.enum(['MechE', 'AI', 'Template']),
+    category: z.string().min(1),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
     role: z.string().optional(),

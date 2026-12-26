@@ -1,86 +1,11 @@
 ---
-import { SITE, withBase } from '../data/site';
+import { SITE } from '../data/site';
 ---
-
-<section
-  aria-label="Introduction"
-  data-testid="intro-card"
-  class="relative bg-[#fafafa] border border-[#e5e5e5] rounded-[6px] p-6 sm:p-8"
->
-  <!-- Subtle drafting-plate corner registration hairlines -->
-  <span class="pointer-events-none absolute top-2 left-2 w-2 h-2 border-t border-l border-[#cccccc]" aria-hidden="true"></span>
-  <span class="pointer-events-none absolute top-2 right-2 w-2 h-2 border-t border-r border-[#cccccc]" aria-hidden="true"></span>
-  <span class="pointer-events-none absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#cccccc]" aria-hidden="true"></span>
-  <span class="pointer-events-none absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#cccccc]" aria-hidden="true"></span>
-
-  <div class="flex items-start justify-between gap-5 mb-4">
-    <div>
-      <div class="font-mono-tabular text-[11px] tracking-[0.08em] uppercase text-[#737373] mb-2">
-        {SITE.eyebrow}
-      </div>
-      <h1 class="text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] text-[#111111] leading-snug">
-        {SITE.headline}
-      </h1>
-      <div class="font-mono-tabular text-[12px] text-[#737373] mt-0.5">
-        {SITE.location}
-      </div>
-    </div>
-
-    <img
-      src={withBase(SITE.portrait)}
-      alt={SITE.author}
-      width="64"
-      height="64"
-      class="w-16 h-16 rounded-[5px] object-cover border border-[#e5e5e5] shrink-0 grayscale hover:grayscale-0 transition-all duration-300"
-    />
-  </div>
-
-  <div class="space-y-3 text-[15px] leading-[1.68] text-[#404040]">
-    {SITE.introParagraphs.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
-  </div>
-
-  {SITE.experience.length > 0 && (
-    <ul class="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#262626] pl-4 list-disc marker:text-[#a3a3a3]">
-      {SITE.experience.map((item) => (
-        <li>{item}</li>
-      ))}
-    </ul>
-  )}
-
-  {SITE.skills.length > 0 && (
-    <div class="mt-5 flex flex-wrap gap-1.5">
-      {SITE.skills.map((skill) => (
-        <span class="font-mono-tabular text-[11px] px-2 py-0.5 rounded-[3px] border border-[#e5e5e5] bg-white text-[#525252]">
-          {skill}
-        </span>
-      ))}
-    </div>
-  )}
-
-  <div class="mt-6 pt-4 border-t border-[#eaeaea] flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-mono-tabular">
-    {SITE.links.map((link) => (
-      <a
-        href={link.href}
-        target={link.external ? '_blank' : undefined}
-        rel={link.external ? 'noopener noreferrer' : undefined}
-        data-cursor={link.external ? 'external' : 'link'}
-        data-magnetic
-        class="link-sweep text-[#111111]"
-      >
-        {link.label}
-      </a>
-    ))}
-
-    <button
-      type="button"
-      data-copy-email={SITE.email}
-      data-cursor="copy"
-      data-magnetic
-      class="link-sweep text-[#525252] hover:text-[#111111] transition-colors bg-transparent border-0 p-0 font-mono-tabular text-[13px]"
-    >
-      <span data-copy-label>{SITE.email}</span>
-    </button>
+<section class="intro" aria-label="Introduction" data-testid="intro-card">
+  <h1 class="display-title">Luke Rhoads</h1>
+  <p>I’m a student at Brown University in Providence. Outside of class, you’ll usually find me in the workshop building a race car with friends.</p>
+  <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+    <a href={`mailto:${SITE.email}`}>Email <span aria-hidden="true">↗</span></a>
+    {SITE.links.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>)}
   </div>
 </section>

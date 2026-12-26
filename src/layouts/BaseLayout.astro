@@ -31,87 +31,30 @@ const rssHref = withBase('/rss.xml');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="bg-white text-[#111111] antialiased">
     {showProgress && <div id="reading-progress" class="reading-progress" aria-hidden="true" />}
 
-    <!-- Precision Dual-Layer Cursor -->
-    <div id="pc-cursor-dot" class="pc-cursor-dot" aria-hidden="true"></div>
-    <div id="pc-cursor-ring" class="pc-cursor-ring" aria-hidden="true">
-      <span id="pc-cursor-label" class="pc-cursor-label"></span>
-    </div>
-
     <!-- Click-to-Zoom Lightbox -->
     <div id="pc-lightbox" class="pc-lightbox" aria-hidden="true" role="dialog" aria-label="Zoomed figure">
       <div id="pc-lightbox-inner" class="pc-lightbox-inner"></div>
     </div>
 
-    <div class="mx-auto max-w-[680px] px-6 sm:px-8">
-      <header class="pt-10 pb-8 flex items-center justify-between border-b border-[#ececec]">
-        <a
-          href={indexHref}
-          data-cursor="link"
-          data-magnetic
-          class="text-[15px] font-semibold tracking-[-0.02em] text-[#111111] link-sweep"
-        >
-          {SITE.title}
-        </a>
-
-        <nav aria-label="Primary" class="flex items-center gap-5 text-[13px] font-mono-tabular text-[#525252]">
-          <a
-            href={indexHref}
-            data-cursor="link"
-            class={`link-sweep transition-colors ${
-              currentPath === indexHref ? 'text-[#111111] font-medium' : 'hover:text-[#111111]'
-            }`}
-          >
-            Index
-          </a>
-          <a
-            href={rssHref}
-            data-cursor="link"
-            class="link-sweep hover:text-[#111111] transition-colors"
-          >
-            RSS
-          </a>
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="external"
-            class="link-sweep hover:text-[#111111] transition-colors"
-          >
-            GitHub
-          </a>
+    <div class="mx-auto max-w-[960px] px-6 sm:px-10">
+      <header class="flex items-center justify-between py-8">
+        <a href={indexHref} aria-label="Luke Rhoads home"><img src={withBase('/favicon.svg')} alt="LR" width="42" height="42" /></a>
+        <nav aria-label="Primary" class="flex gap-7 text-sm">
+          <a href={indexHref} aria-current={currentPath === indexHref ? 'page' : undefined}>Home</a>
+          <a href={withBase('/blog/')} aria-current={currentPath.startsWith(withBase('/blog')) ? 'page' : undefined}>Blog</a>
         </nav>
       </header>
-
-      <main class="py-10 sm:py-12">
-        <slot />
-      </main>
-
-      <footer class="py-10 mt-8 border-t border-[#ececec] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] font-mono-tabular text-[#8a8a8a]">
+      <main><slot /></main>
+      <footer class="my-12 flex justify-between text-sm text-stone-600">
         <span>© {new Date().getFullYear()} {SITE.author}</span>
-        <div class="flex items-center gap-4">
-          <a href={indexHref} data-cursor="link" class="link-sweep text-[#525252]">
-            Posts
-          </a>
-          <a href={rssHref} data-cursor="link" class="link-sweep text-[#525252]">
-            RSS
-          </a>
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="external"
-            class="link-sweep text-[#525252]"
-          >
-            github.com/lukerhoads
-          </a>
-        </div>
+        <a href={rssHref}>RSS</a>
       </footer>
     </div>
 

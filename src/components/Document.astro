@@ -1,0 +1,14 @@
+---
+import { existsSync } from 'node:fs';
+import { withBase } from '../data/site';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+const path = `/pdfs/${id}.pdf`;
+const available = existsSync(`public${path}`);
+const url = withBase(path);
+---
+{available ? (
+  <a href={url} target="_blank" rel="noopener" aria-label={`Open ${title} PDF in a new tab`}>
+    {title} <span aria-hidden="true">↗</span>
+  </a>
+) : <span>{title}</span>}

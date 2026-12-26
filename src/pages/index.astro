@@ -1,27 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IntroCard from '../components/IntroCard.astro';
-import PostList from '../components/PostList.astro';
-import { SITE } from '../data/site';
+import Document from '../components/Document.astro';
 
-const rawPosts = await getCollection('posts', ({ data }) => !data.draft);
-
-const sorted = rawPosts.sort((a, b) => {
-  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-  return b.data.date.getTime() - a.data.date.getTime();
-});
-
-const posts = sorted.map((entry) => {
-  const words = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
-  return {
-    entry,
-    readingMinutes: Math.max(1, Math.round(words / 220)),
-  };
-});
+const projects = [
+  { id: 'drivetrain', title: 'Drivetrain', dates: '2024–25', text: 'Selected the final drive ratio through lap simulations and machined the differential mounts and chain tensioner.' },
+  { id: 'intake', title: 'Intake', dates: '2025–26', text: 'Built a modular intake with interchangeable runners and an adjustable plenum.' },
+  { id: 'dyno', title: 'Dyno', dates: '2025–26', text: 'Built a water brake dynamometer to compare measured engine performance with simulations.' },
+  { id: 'flowbench', title: 'Flowbench', dates: '2026–Present', text: 'A test stand for measuring airflow through intake components at a fixed pressure difference.' },
+  { id: 'etc', title: 'ETC', dates: '2026–Present', text: 'Electronic throttle control translates pedal input into throttle movement.' },
+];
+const stories = [
+  { id: 'fsae', title: 'Brown Formula Racing', dates: '2024–Present', projects },
+  { id: 'spacex', title: 'SpaceX', role: 'Mechanical Engineering Intern · Starbase, TX', dates: 'Summer 2026',
+    text: 'I introduced temporary work platforms that cut payload attachment labor hours by 49% and saved $60,000 per ship.' },
+  { id: 'probe', title: 'PROBE Lab', role: 'Research Assistant · Providence, RI', dates: 'Fall 2025',
+    text: 'I designed and built an optics mount to stabilize a laser during nanoscale 3D printing.' },
+  { id: 'chicago-cutting-die', title: 'Chicago Cutting Die', role: 'Mechanical Engineering Intern · Northbrook, IL', dates: 'Summer 2025',
+    text: 'I digitized tooling assemblies in SolidWorks and programmed CNC mills in Mastercam to make tools and dies.' },
+];
 ---
-
-<BaseLayout title={`${SITE.title} — ${SITE.tagline}`} description={SITE.description}>
+<BaseLayout>
   <IntroCard />
-  <PostList posts={posts} />
+  <section class="stories" aria-labelledby="experience">
+    <h2 id="experience">Experience & projects</h2>
+    {stories.map((story, index) => (
+      <article>
+        <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h3>
+          <Document {...story} />
+          <span class="rule"></span>
+          <span class="dates">{story.dates}</span>
+        </h3>
+        {story.projects ? (
+          <ul>
+            {story.projects.map(project => (
+              <li>
+                <h4>
+                  <Document {...project} />
+                  {project.dates && <><span class="rule"></span><span class="dates">{project.dates}</span></>}
+                </h4>
+                <p>{project.text}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <p class="role">{story.role}</p>
+            <p>{story.text}</p>
+          </>
+        )}
+      </article>
+    ))}
+  </section>
 </BaseLayout>

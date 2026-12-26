@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import PostList from '../components/PostList.astro';
+import { SITE } from '../data/site';
+
+const rawPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+const sorted = rawPosts.sort((a, b) => {
+  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+
+const posts = sorted.map((entry) => {
+  const words = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
+  return {
+    entry,
+    readingMinutes: Math.max(1, Math.round(words / 220)),
+  };
+});
+---
+
+<BaseLayout title={`Blog — ${SITE.title}`} description={SITE.description}>
+  <h1 class="display-title">Blog</h1>
+  <PostList posts={posts} />
+</BaseLayout>

@@ -1,53 +1,19 @@
 # lukerhoads.github.com
 
-Minimal engineering notebook and portfolio for **Luke Rhoads** — covering mechanical engineering and AI engineering explorations in a unified chronological blog format.
+Personal portfolio and blog built with Astro, TypeScript and Tailwind CSS.
 
-Built with **Astro**, **TypeScript**, **Tailwind CSS v4**, **KaTeX**, and **Shiki**, deployed as a static site on **GitHub Pages**.
+Run `npm run dev` for local development, `npm run build` for production, and `npm run test:e2e` for Playwright.
 
----
+## Content
 
-## Local Development
+Edit the bio in `src/components/IntroCard.astro`, social URLs in `src/data/site.ts` and stories in `src/pages/index.astro`. Add Markdown posts under `src/content/posts/`. Set `draft: false` to publish on /blog/ and RSS.
 
-```bash
-npm install
-npm run dev
-```
+## Experience PDFs
 
-Open `http://localhost:4321`.
+Add public documents to `public/pdfs/` using the filenames below. Rebuild or restart the dev server after adding a file. Each matching title automatically links to its PDF in a new tab. All files in public are publicly accessible.
 
-To verify a production build and run the Playwright tests:
-
-```bash
-npm run build
-npm run test:e2e
-```
-
----
-
-## Customizing Content
-
-1. **Edit the Homepage Introduction Card & Links**
-   Update `src/data/site.ts` (`headline`, `eyebrow`, `introParagraphs`, `email`, `links`).
-
-2. **Write a New Blog Post**
-   Add a Markdown file under `src/content/posts/your-post-slug.md` (see `src/content/posts/how-to-write-a-post.md` for a full copy-paste template with KaTeX math, code blocks, spec tables, and inline figures):
-
-   ```yaml
-   ---
-   title: "Your Post Title"
-   date: 2026-12-10
-   category: "MechE" # "MechE" | "AI" | "Template"
-   tags: ["cad", "fea"]
-   summary: "Short summary shown on the homepage feed."
-   draft: false
-   pinned: false
-   ---
-   ```
-
-3. **Remove the Template Guide**
-   When ready, delete `src/content/posts/how-to-write-a-post.md` or set `draft: true` in its frontmatter.
-
----
+- fsae.pdf, drivetrain.pdf, intake.pdf, dyno.pdf, flowbench.pdf, etc.pdf
+- spacex.pdf, probe.pdf, chicago-cutting-die.pdf
 
 ## Deploying to GitHub Pages
 
