@@ -49,6 +49,7 @@ const rssHref = withBase('/rss.xml');
         <nav aria-label="Primary" class="flex gap-7 text-sm">
           <a href={indexHref} aria-current={currentPath === indexHref ? 'page' : undefined}>Home</a>
           <a href={withBase('/blog/')} aria-current={currentPath.startsWith(withBase('/blog')) ? 'page' : undefined}>Blog</a>
+          <a href={withBase('/photography/')} aria-current={currentPath.startsWith(withBase('/photography')) ? 'page' : undefined}>Photography</a>
         </nav>
       </header>
       <main><slot /></main>

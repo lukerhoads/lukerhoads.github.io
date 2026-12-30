@@ -6,7 +6,11 @@ Run `npm run dev` for local development, `npm run build` for production, and `np
 
 ## Content
 
-Edit the bio in `src/components/IntroCard.astro`, social URLs in `src/data/site.ts` and stories in `src/pages/index.astro`. Add Markdown posts under `src/content/posts/`. Set `draft: false` to publish on /blog/ and RSS.
+Edit the bio in `src/components/IntroCard.astro`, social URLs and `EVENT_PRS` in `src/data/site.ts`, and stories in `src/pages/index.astro`. Add Markdown posts under `src/content/posts/`. Set `draft: false` to publish on /blog/ and RSS.
+
+## Photography
+
+Add images (`.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`) to `public/images/photography/`, and optionally add a `title` and `description` per filename in `src/data/photos.ts`. Rebuild or restart the dev server after adding photos and they will appear automatically on `/photography/`.
 
 ## Experience PDFs
 

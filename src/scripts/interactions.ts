@@ -104,37 +104,40 @@ export function initPortfolioInteractions(): void {
       frame.appendChild(bar);
       frame.appendChild(pre);
     });
+  }
 
-    // --- 6. Click-to-Zoom Figures Lightbox ---
-    const lightbox = document.getElementById('pc-lightbox');
-    const lightboxInner = document.getElementById('pc-lightbox-inner');
-    if (lightbox && lightboxInner) {
-      articleEl.querySelectorAll<HTMLElement>('figure').forEach((fig) => {
-        fig.setAttribute('data-cursor', 'zoom');
-        fig.addEventListener('click', () => {
-          lightboxInner.innerHTML = fig.innerHTML;
-          lightbox.classList.add('is-open');
-          lightbox.setAttribute('aria-hidden', 'false');
-        });
+  // --- 6. Click-to-Zoom Figures & Photos Lightbox ---
+  const lightbox = document.getElementById('pc-lightbox');
+  const lightboxInner = document.getElementById('pc-lightbox-inner');
+  const zoomables = Array.from(
+    document.querySelectorAll<HTMLElement>('.prose-editorial figure, [data-zoomable]')
+  );
+  if (lightbox && lightboxInner && zoomables.length > 0) {
+    zoomables.forEach((fig) => {
+      fig.setAttribute('data-cursor', 'zoom');
+      fig.addEventListener('click', () => {
+        lightboxInner.innerHTML = fig.innerHTML;
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
       });
+    });
 
-      const closeLightbox = () => {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        lightboxInner.innerHTML = '';
-      };
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxInner.innerHTML = '';
+    };
 
-      lightbox.addEventListener('click', closeLightbox);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (lightbox.classList.contains('is-open')) {
-            closeLightbox();
-          } else {
-            const backLink = document.querySelector<HTMLAnchorElement>('[data-back-index]');
-            if (backLink) window.location.href = backLink.href;
-          }
+    lightbox.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('is-open')) {
+          closeLightbox();
+        } else {
+          const backLink = document.querySelector<HTMLAnchorElement>('[data-back-index]');
+          if (backLink) window.location.href = backLink.href;
         }
-      });
-    }
+      }
+    });
   }
 }

@@ -1,11 +1,25 @@
 ---
-import { SITE } from '../data/site';
+import { EVENT_PRS, SITE, withBase } from '../data/site';
 ---
 <section class="intro" aria-label="Introduction" data-testid="intro-card">
   <h1 class="display-title">Luke Rhoads</h1>
-  <p>I’m a student at Brown University in Providence. Outside of class, you’ll usually find me in the workshop building a race car with friends.</p>
+  <p>I’m a student at Brown University in Providence. Outside of class, you’ll usually find me running, taking <a href={withBase('/photography/')}>photos</a>, or playing Katan.</p>
   <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
     <a href={`mailto:${SITE.email}`}>Email <span aria-hidden="true">↗</span></a>
     {SITE.links.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>)}
   </div>
+  {EVENT_PRS.length > 0 && (
+    <div class="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-[#d8dfd5] pt-5 text-sm" aria-label="Event personal records">
+      <span class="text-[#40524a]">PRs</span>
+      {EVENT_PRS.map(({ event, time, href }) => (
+        href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {event}: {time} <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <span class="text-[#20332e]">{event}: {time}</span>
+        )
+      ))}
+    </div>
+  )}
 </section>

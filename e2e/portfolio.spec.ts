@@ -6,6 +6,8 @@ test.describe('Portfolio & Blog E2E', () => {
     page.on('pageerror', err => errors.push(err.message));
     await page.goto('/');
     await expect(page.getByTestId('intro-card').locator('img')).toHaveCount(0);
+    await expect(page.getByTestId('intro-card').getByRole('link', { name: /Half Marathon: 1:18:36/ })).toBeVisible();
+    await expect(page.getByTestId('intro-card').getByRole('link', { name: /8K: 27:41/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /GitHub/i })).toHaveCount(0);
     await expect(page.getByText(/windsurfing/i)).toHaveCount(0);
     await expect(page.locator('.stories details, .stories summary')).toHaveCount(0);
@@ -18,6 +20,9 @@ test.describe('Portfolio & Blog E2E', () => {
     await page.getByRole('link', { name: 'Blog' }).click();
     await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible();
     await expect(page.getByText('FSAE Drivetrain', { exact: true })).toHaveCount(0);
+
+    await page.getByRole('link', { name: 'Photography' }).click();
+    await expect(page.getByRole('heading', { name: 'Photography' })).toBeVisible();
 
     // RSS feed is valid XML and excludes drafts
     const rssResp = await page.request.get('/rss.xml');

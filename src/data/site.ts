@@ -10,6 +10,17 @@ export const SITE = {
   ],
 };
 
+export interface EventPR {
+  event: string;
+  time: string;
+  href?: string;
+}
+
+export const EVENT_PRS: EventPR[] = [
+  { event: 'Half Marathon', time: '1:18:36', href: 'https://runsignup.com/Race/Results/171108' },
+  { event: '8K', time: '27:41', href: 'https://www.athletic.net/result/VxFLXMBhDXjv3/' },
+];
+
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
   const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;

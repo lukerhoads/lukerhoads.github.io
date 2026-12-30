@@ -1,0 +1,64 @@
+---
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PHOTO_META } from '../data/photos';
+import { SITE, withBase } from '../data/site';
+
+const IMAGE_EXTENSIONS = /\.(jpe?g|png|webp|avif|gif)$/i;
+const photosDir = join(process.cwd(), 'public', 'images', 'photography');
+
+const rawFiles = existsSync(photosDir)
+  ? readdirSync(photosDir).filter((file) => IMAGE_EXTENSIONS.test(file))
+  : [];
+
+const metaOrder = Object.keys(PHOTO_META);
+const files = rawFiles.sort((a, b) => {
+  const indexA = metaOrder.indexOf(a);
+  const indexB = metaOrder.indexOf(b);
+  if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+  if (indexA !== -1) return -1;
+  if (indexB !== -1) return 1;
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+});
+
+const photos = files.map((file) => {
+  const meta = PHOTO_META[file] ?? {};
+  const fallbackLabel = file
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .trim();
+  const title = meta.title?.trim() || '';
+  const description = meta.description?.trim() || '';
+  return {
+    src: withBase(`/images/photography/${encodeURIComponent(file)}`),
+    alt: title || fallbackLabel || 'Photograph',
+    title,
+    description,
+  };
+});
+---
+
+<BaseLayout title={`Photography — ${SITE.title}`} description={`Photography by ${SITE.author}.`}>
+  <h1 class="display-title">Photography</h1>
+
+  {photos.length > 0 ? (
+    <section class="photo-gallery" aria-label="Photography gallery">
+      {photos.map((photo) => (
+        <figure class="photo-card" data-zoomable>
+          <div class="photo-frame">
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+          </div>
+          {(photo.title || photo.description) && (
+            <figcaption class="photo-caption">
+              {photo.title && <div class="photo-title">{photo.title}</div>}
+              {photo.description && <p class="photo-description">{photo.description}</p>}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </section>
+  ) : (
+    <p class="mt-10 text-sm text-[#626c67]">Photos coming soon.</p>
+  )}
+</BaseLayout>
