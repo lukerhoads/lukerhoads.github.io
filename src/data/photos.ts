@@ -11,6 +11,10 @@ export interface PhotoMeta {
 export const PHOTO_META: Record<string, PhotoMeta> = {
   'chicago-subway-liminal.png': {
     title: 'Chicago Underground Subway Entrance',
-    description: 'A liminal shot from my A6700 showing the Washington St. underground L entrance.',
+    description: 'A liminal shot on my A6700 showing the Washington St. underground L entrance.',
   },
+  'neighborhood-fog.png': {
+    title: 'Neighborhood Basketball Court on a Foggy Day',
+    description: 'A shot on the A6700 showing a local neighborhood basketball court on a foggy day.'
+  }
 };
